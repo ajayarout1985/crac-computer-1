@@ -1,0 +1,56 @@
+<section class="content-hero">
+  <div class="page-width">
+    <p class="eyebrow">CONTACT</p>
+    <h1>Get in touch with CRAC COMPUTER.</h1>
+    <p>
+      Use the enquiry form for course and admission questions. Official contact details are shown
+      here when configured by the institute.
+    </p>
+  </div>
+</section>
+<section class="content-section page-width">
+  <div class="detail-grid">
+    <section class="detail-panel">
+      <h2>Institute contact information</h2>
+      @if (institute; as details) {
+        <dl class="definition-list">
+          <dt>Name</dt>
+          <dd>{{ details.name }}</dd>
+          <dt>Address</dt>
+          <dd>{{ details.address }}</dd>
+          @if (details.phone) {
+            <dt>Phone</dt>
+            <dd>
+              <a [href]="'tel:' + details.phone">{{ details.phone }}</a>
+            </dd>
+          }
+          @if (details.email) {
+            <dt>Email</dt>
+            <dd>
+              <a [href]="'mailto:' + details.email">{{ details.email }}</a>
+            </dd>
+          }
+        </dl>
+        @if (mapUrl) {
+          <p>
+            <a [href]="mapUrl" target="_blank" rel="noopener noreferrer"
+              >Open location in maps <span aria-hidden="true">↗</span></a
+            >
+          </p>
+        }
+      } @else if (unavailable) {
+        <p role="alert">Institute contact information is temporarily unavailable.</p>
+      } @else {
+        <p role="status">Loading contact information…</p>
+      }
+      @if (institute && !institute.phone && !institute.email) {
+        <p>Phone and email have not been published on this website.</p>
+      }
+    </section>
+    <section class="detail-panel">
+      <h2>Send us an enquiry</h2>
+      <p>Ask a question about courses, admissions or practical training.</p>
+      <a class="button" routerLink="/admissions">Open enquiry form</a>
+    </section>
+  </div>
+</section>

@@ -1,0 +1,60 @@
+<section class="content-hero">
+  <div class="page-width">
+    <p class="eyebrow">CERTIFICATE VERIFICATION</p>
+    <h1>Check a certificate</h1>
+    <p>
+      Enter the private verification token provided with the certificate. Only limited certificate
+      details are shown.
+    </p>
+  </div>
+</section>
+<section class="content-section page-width">
+  <div class="verification-panel">
+    <form class="form-grid" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="form-field full-width">
+        <label for="verification-token">Verification token</label>
+        <input
+          id="verification-token"
+          formControlName="verification_token"
+          autocomplete="off"
+          spellcheck="false"
+          required
+        />
+        <p class="form-help">The token is not the certificate number. Keep it private.</p>
+        @if (form.controls.verification_token.touched && form.controls.verification_token.invalid) {
+          <p class="field-error" role="alert">Enter a token between 32 and 128 characters.</p>
+        }
+      </div>
+      <div class="form-actions">
+        <button class="button" type="submit" [disabled]="loading">
+          {{ loading ? 'Checking…' : 'Verify certificate' }}
+        </button>
+      </div>
+    </form>
+
+    @if (errorMessage) {
+      <div class="form-feedback error" role="alert">{{ errorMessage }}</div>
+    }
+    @if (result; as certificate) {
+      @if (certificate.valid) {
+        <section class="verification-result valid" aria-live="polite">
+          <h2>Certificate verified</h2>
+          <dl class="definition-list">
+            <dt>Certificate number</dt>
+            <dd>{{ certificate.certificate_number }}</dd>
+            <dt>Student</dt>
+            <dd>{{ certificate.student_name }}</dd>
+            <dt>Course</dt>
+            <dd>{{ certificate.course_name }}</dd>
+            <dt>Issue date</dt>
+            <dd>{{ certificate.issue_date }}</dd>
+          </dl>
+        </section>
+      } @else {
+        <p class="verification-result invalid" role="status">
+          No valid issued certificate was found for this token.
+        </p>
+      }
+    }
+  </div>
+</section>

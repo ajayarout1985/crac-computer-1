@@ -1,0 +1,199 @@
+@mixin styles {
+cr-public-shell cr-home {
+  --crac-ink: #09285f;
+  --crac-blue: #0754d5;
+  --crac-yellow: #ffca05;
+  --crac-muted: #536786;
+  display: block;
+  overflow: hidden;
+  color: var(--crac-ink);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+cr-public-shell cr-home * { box-sizing: border-box; }
+cr-public-shell cr-home .page-width { width: min(1190px, calc(100% - 48px)); margin-inline: auto; }
+cr-public-shell cr-home .section { padding-block: 76px; }
+cr-public-shell cr-home .eyebrow { margin-bottom: 13px; font-size: .75rem; font-weight: 850; letter-spacing: .12em; }
+cr-public-shell cr-home .section-eyebrow { color: #0c51ba; }
+cr-public-shell cr-home .section-eyebrow::after { display: block; width: 40px; height: 3px; margin-top: 8px; border-radius: 4px; background: var(--crac-yellow); content: ""; }
+
+/* Deep-blue hero, gold accents, and a real learning photograph. */
+cr-public-shell cr-home .crac-home-hero { position: relative; isolation: isolate; min-height: 490px; padding: 48px 0 74px; overflow: hidden; color: #fff; background: radial-gradient(ellipse at 77% 45%, #1259bd 0, transparent 43%), linear-gradient(115deg, #031b50, #063783 58%, #0757bd); }
+cr-public-shell cr-home .hero-pattern { position: absolute; z-index: -1; inset: 0; opacity: .2; background: repeating-linear-gradient(132deg, transparent 0 115px, rgb(95 164 255 / 24%) 116px 118px, transparent 119px 210px); }
+cr-public-shell cr-home .hero-grid { position: relative; z-index: 1; grid-template-columns: minmax(0, 1.04fr) minmax(320px, .96fr); gap: clamp(24px, 4vw, 52px); }
+cr-public-shell cr-home .hero-copy { max-width: 660px; animation: home-rise .65s ease both; }
+cr-public-shell cr-home .hero-eyebrow { display: flex; align-items: center; gap: 11px; color: var(--crac-yellow) !important; font-size: .73rem; }
+cr-public-shell cr-home .eyebrow-dot { width: 27px; height: 4px; border-radius: 4px; background: var(--crac-yellow); box-shadow: 11px 0 0 rgb(255 202 5 / 35%); }
+cr-public-shell cr-home .hero-copy h1 { margin: 0 0 13px; font-size: clamp(3.2rem, 6vw, 5.3rem); font-weight: 950; letter-spacing: -.065em; line-height: .96; }
+cr-public-shell cr-home .hero-copy h1 span { color: var(--crac-yellow); }
+cr-public-shell cr-home .hero-description { max-width: 580px; margin: 16px 0; color: rgb(255 255 255 / 94%); font-size: clamp(1rem, 1.6vw, 1.17rem); font-weight: 600; line-height: 1.55; }
+cr-public-shell cr-home .hero-highlights { display: flex; flex-wrap: wrap; gap: 9px 15px; margin: 0; padding: 0; list-style: none; }
+cr-public-shell cr-home .hero-highlights li { display: inline-flex; align-items: center; gap: 6px; color: #fff; font-size: .76rem; font-weight: 750; }
+cr-public-shell cr-home .hero-highlights li span { display: grid; width: 17px; height: 17px; place-items: center; border-radius: 50%; color: #09285f; background: var(--crac-yellow); font-size: .7rem; font-weight: 950; }
+cr-public-shell cr-home .hero-actions { gap: 11px; margin-top: 21px; }
+cr-public-shell cr-home .hero .hero-primary { border-color: var(--crac-yellow); color: #06265f; background: var(--crac-yellow); }
+cr-public-shell cr-home .hero .hero-primary:hover { background: #ffdc46; }
+cr-public-shell cr-home .hero-secondary { display: inline-flex; min-height: 48px; align-items: center; gap: 9px; padding: 0 17px; border: 1px solid rgb(255 255 255 / 74%); border-radius: 999px; color: #fff; font-size: .86rem; font-weight: 750; text-decoration: none; }
+cr-public-shell cr-home .hero-secondary:hover { background: rgb(255 255 255 / 12%); }
+cr-public-shell cr-home .play-icon { display: grid; width: 25px; height: 25px; place-items: center; border-radius: 50%; color: var(--crac-blue); background: white; font-size: .67rem; }
+cr-public-shell cr-home .hero .location-note { display: flex; align-items: flex-start; gap: 8px; margin-top: 19px; color: rgb(255 255 255 / 83%); font-size: .8rem; line-height: 1.45; }
+cr-public-shell cr-home .location-pin { color: var(--crac-yellow); }
+cr-public-shell cr-home .hero-visual { position: relative; display: grid; min-height: 350px; place-items: center; animation: home-rise .75s .1s ease both; }
+cr-public-shell cr-home .hero-photo-frame { position: relative; width: min(100%, 520px); height: 330px; overflow: hidden; border: 8px solid rgb(255 255 255 / 90%); border-left: 12px solid var(--crac-yellow); border-radius: 48% 24px 24px 48%; background: #bad4f2; box-shadow: 0 25px 55px rgb(0 12 53 / 36%); transform: rotate(1deg); }
+cr-public-shell cr-home .hero-photo { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+cr-public-shell cr-home .visual-orbit { position: absolute; z-index: -1; width: 390px; height: 390px; border: 2px solid rgb(255 255 255 / 23%); border-right-color: transparent; border-radius: 50%; transform: rotate(-24deg); }
+cr-public-shell cr-home .future-bubble { position: absolute; z-index: 2; top: 10px; right: -7px; display: flex; flex-direction: column; padding: 16px 20px; border: 1px solid rgb(255 255 255 / 20%); border-radius: 45% 45% 42% 48%; background: #06245f; box-shadow: 0 12px 28px rgb(0 0 0 / 22%); transform: rotate(6deg); }
+cr-public-shell cr-home .future-bubble span { color: #fff; font-size: .9rem; font-style: italic; font-weight: 750; }
+cr-public-shell cr-home .future-bubble strong { color: var(--crac-yellow); font-size: 1.1rem; font-style: italic; font-weight: 900; }
+cr-public-shell cr-home .future-bubble i { width: 95%; height: 3px; margin-top: 5px; border-radius: 50%; background: var(--crac-yellow); transform: rotate(-8deg); }
+cr-public-shell cr-home .visual-caption { position: absolute; right: 4px; bottom: 0; display: flex; align-items: center; gap: 7px; color: rgb(255 255 255 / 90%); font-size: .75rem; font-weight: 750; }
+cr-public-shell cr-home .caption-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--crac-yellow); }
+cr-public-shell cr-home .hero-wave { position: absolute; right: -5%; bottom: -40px; left: -5%; height: 72px; border-radius: 50% 50% 0 0 / 55% 55% 0 0; background: #f5f9ff; }
+
+/* Informational highlights only; no unverified achievement numbers. */
+cr-public-shell cr-home .value-strip { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-around; gap: 14px; width: min(1160px, calc(100% - 48px)); margin: -25px auto 0; padding: 16px 22px; border: 1px solid #e1e9f8; border-radius: 19px; background: #fff; box-shadow: 0 14px 31px rgb(9 40 95 / 13%); }
+cr-public-shell cr-home .value-item { display: flex; min-width: 0; align-items: center; gap: 10px; color: var(--crac-ink); text-decoration: none; }
+cr-public-shell cr-home a.value-item:hover strong { color: var(--crac-blue); }
+cr-public-shell cr-home .value-item > span:last-child { display: grid; gap: 3px; }
+cr-public-shell cr-home .value-item strong { font-size: .82rem; font-weight: 850; }
+cr-public-shell cr-home .value-item small { color: var(--crac-muted); font-size: .69rem; }
+cr-public-shell cr-home .value-icon { display: grid; width: 45px; height: 45px; flex: 0 0 45px; place-items: center; border-radius: 50%; font-size: 1.15rem; font-weight: 900; }
+cr-public-shell cr-home .courses-icon { color: #0754d5; background: #e2efff; }cr-public-shell cr-home .practice-icon { color: #178744; background: #e1f6e8; }cr-public-shell cr-home .internship-icon { color: #7937c8; background: #f0e5ff; }cr-public-shell cr-home .location-icon { color: #bd6b00; background: #fff1d6; }
+cr-public-shell cr-home .value-separator { width: 1px; height: 38px; flex: 0 0 1px; background: #d7e1f0; }
+
+/* About and institute strengths. */
+cr-public-shell cr-home .intro-section { display: grid; grid-template-columns: minmax(250px, .85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(30px, 6vw, 72px); padding-top: 76px; padding-bottom: 42px; }
+cr-public-shell cr-home .intro-copy h2, cr-public-shell cr-home .section-heading h2, cr-public-shell cr-home .why-copy h2, cr-public-shell cr-home .internship-copy h2 { margin: 0 0 15px; color: var(--crac-ink); font-size: clamp(1.95rem, 3.3vw, 2.75rem); font-weight: 900; letter-spacing: -.045em; line-height: 1.08; }
+cr-public-shell cr-home .intro-copy h2 span { color: var(--crac-blue); }
+cr-public-shell cr-home .intro-copy > p:not(.eyebrow), cr-public-shell cr-home .why-copy > p:not(.eyebrow), cr-public-shell cr-home .internship-copy > p:not(.eyebrow) { max-width: 550px; color: #405777; font-size: .94rem; line-height: 1.7; }
+cr-public-shell cr-home .intro-button { margin-top: 7px; color: #fff; background: var(--crac-blue); box-shadow: 0 8px 20px rgb(7 84 213 / 20%); }
+cr-public-shell cr-home .intro-button:hover { background: #0644b3; }
+cr-public-shell cr-home .about-benefits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+cr-public-shell cr-home .benefit-card { min-height: 176px; padding: 17px 11px; border: 1px solid #e1eafa; border-radius: 20px; background: linear-gradient(155deg, #fff, #f3f7ff); box-shadow: 0 8px 22px rgb(10 54 120 / 6%); text-align: center; transition: transform .2s ease, box-shadow .2s ease; }
+cr-public-shell cr-home .benefit-card:hover { transform: translateY(-4px); box-shadow: 0 14px 27px rgb(10 54 120 / 11%); }
+cr-public-shell cr-home .benefit-icon { display: grid; width: 53px; height: 53px; margin: 0 auto 11px; place-items: center; border-radius: 17px; font-size: 1.45rem; }
+cr-public-shell cr-home .blue-icon { color: #0754d5; background: #dceaff; }cr-public-shell cr-home .gold-icon { color: #a76b00; background: #fff0c8; }cr-public-shell cr-home .green-icon { color: #168446; background: #def4e5; }cr-public-shell cr-home .violet-icon { color: #773ac2; background: #eee1ff; }
+cr-public-shell cr-home .benefit-card h3 { margin: 0 0 6px; color: var(--crac-ink); font-size: .83rem; line-height: 1.25; }
+cr-public-shell cr-home .benefit-card p { margin: 0; color: var(--crac-muted); font-size: .7rem; line-height: 1.45; }
+cr-public-shell cr-home .upgrade-banner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 22px; padding: 25px clamp(22px, 5vw, 52px); overflow: hidden; border: 1px solid #f5d147; border-radius: 21px; background: radial-gradient(circle at 88% 12%, rgb(255 255 255 / 65%), transparent 31%), linear-gradient(112deg, #ffdb45, #ffd013 65%, #ffbe00); box-shadow: 0 13px 28px rgb(151 112 0 / 13%); }
+cr-public-shell cr-home .upgrade-banner::after { position: absolute; top: -90px; right: 11%; width: 220px; height: 220px; border: 22px solid rgb(255 255 255 / 24%); border-radius: 50%; content: ""; }
+cr-public-shell cr-home .upgrade-banner > * { position: relative; z-index: 1; }
+cr-public-shell cr-home .upgrade-banner .eyebrow { margin-bottom: 7px; color: #594600; }
+cr-public-shell cr-home .upgrade-banner h2 { margin: 0 0 6px; color: var(--crac-ink); font-size: clamp(1.2rem, 2.4vw, 1.75rem); font-weight: 900; letter-spacing: -.03em; }
+cr-public-shell cr-home .upgrade-banner p:last-child { margin: 0; color: #405777; font-size: .86rem; }
+cr-public-shell cr-home .upgrade-button { flex: 0 0 auto; color: #fff; background: var(--crac-blue); }
+cr-public-shell cr-home .upgrade-button:hover { background: #063f9f; }
+
+/* Catalogue and content cards reuse the shared public-site foundations. */
+cr-public-shell cr-home .courses-section { background: linear-gradient(180deg, #eef4ff, #f8faff 55%, #fff); }
+cr-public-shell cr-home .section-heading { align-items: end; gap: 22px; margin-bottom: 25px; }
+cr-public-shell cr-home .section-heading h2 { margin-bottom: 0; }
+cr-public-shell cr-home .course-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+cr-public-shell cr-home .course-card { min-height: 250px; padding: 21px; border: 1px solid #dce7f8; border-radius: 18px; background: #fff; box-shadow: 0 8px 22px rgb(10 54 120 / 7%); }
+cr-public-shell cr-home .course-card:hover { box-shadow: 0 14px 28px rgb(10 54 120 / 13%); }
+cr-public-shell cr-home .course-card-top { display: flex; align-items: center; gap: 11px; margin-bottom: 15px; }
+cr-public-shell cr-home .course-mark { display: grid; width: 46px; height: 46px; flex: 0 0 46px; place-items: center; border-radius: 14px; color: #0754d5; background: #e4efff; font-size: 1.35rem; font-weight: 900; }
+cr-public-shell cr-home .course-category { margin: 0; color: #0c51ba; font-size: .7rem; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; }
+cr-public-shell cr-home .course-card h3 { margin: 0 0 8px; color: var(--crac-ink); font-size: 1.12rem; line-height: 1.25; }
+cr-public-shell cr-home .course-card > p:not(.course-category) { margin: 0; color: var(--crac-muted); font-size: .85rem; line-height: 1.55; }
+cr-public-shell cr-home .course-meta { gap: 7px; margin-bottom: 13px; padding-top: 15px; font-size: .74rem; }
+cr-public-shell cr-home .course-meta span { padding: 6px 8px; border-radius: 7px; background: #f0f5fd; }
+cr-public-shell cr-home .card-arrow { display: flex; align-items: center; justify-content: space-between; padding-top: 11px; border-top: 1px solid #edf1f8; font-size: .86rem; }
+cr-public-shell cr-home .state-message, cr-public-shell cr-home .empty-state { padding: 23px; border: 1px solid #dce8fa; border-radius: 15px; background: #fff; color: var(--crac-muted); }
+cr-public-shell cr-home .state-error { border-color: #f1c5c5; color: #a52b2b; }
+cr-public-shell cr-home .empty-state { text-align: center; }cr-public-shell cr-home .empty-icon { color: var(--crac-blue); font-size: 2rem; }cr-public-shell cr-home .empty-state h3 { color: var(--crac-ink); }
+cr-public-shell cr-home .button-outline { border: 1px solid var(--crac-blue); color: var(--crac-blue); background: #fff; box-shadow: none; }
+
+/* Why us, internships, and the illustrative image gallery. */
+cr-public-shell cr-home .why-section { background: radial-gradient(circle at 8% 82%, rgb(255 202 5 / 10%), transparent 25%), #fff; }
+cr-public-shell cr-home .why-layout { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(32px, 7vw, 82px); }
+cr-public-shell cr-home .why-copy h2 { max-width: 490px; }
+cr-public-shell cr-home .why-list { display: grid; gap: 11px; }
+cr-public-shell cr-home .why-list article { display: flex; align-items: flex-start; gap: 15px; padding: 16px 18px; border: 1px solid #e2eafa; border-radius: 15px; background: #fff; box-shadow: 0 6px 17px rgb(10 54 120 / 5%); }
+cr-public-shell cr-home .why-list article > span { display: grid; width: 36px; height: 36px; flex: 0 0 36px; place-items: center; border-radius: 11px; color: #0a4eb9; background: #e8f1ff; font-size: .75rem; font-weight: 900; }
+cr-public-shell cr-home .why-list h3 { margin: 0 0 5px; color: var(--crac-ink); font-size: .94rem; }
+cr-public-shell cr-home .why-list p { margin: 0; color: var(--crac-muted); font-size: .81rem; line-height: 1.5; }
+cr-public-shell cr-home .internship-section { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(28px, 6vw, 70px); padding-block: 12px 68px; }
+cr-public-shell cr-home .internship-photo { position: relative; min-height: 300px; overflow: hidden; border: 6px solid #fff; border-radius: 24px 66px 24px 24px; background: #d7e6fb; box-shadow: 0 17px 37px rgb(9 40 95 / 15%); }
+cr-public-shell cr-home .internship-photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+cr-public-shell cr-home .photo-label { position: absolute; right: 13px; bottom: 13px; padding: 8px 12px; border-radius: 999px; color: #fff; background: var(--crac-blue); font-size: .67rem; font-weight: 850; letter-spacing: .07em; }
+cr-public-shell cr-home .internship-copy h2 { max-width: 500px; }
+cr-public-shell cr-home .gallery-section { background: #f2f6ff; }
+cr-public-shell cr-home .gallery-grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 13px; }
+cr-public-shell cr-home .gallery-grid img { width: 100%; height: 195px; border: 4px solid #fff; border-radius: 17px; object-fit: cover; box-shadow: 0 8px 20px rgb(9 40 95 / 10%); transition: transform .2s ease; }
+cr-public-shell cr-home .gallery-grid img:hover { transform: translateY(-3px); }
+cr-public-shell cr-home .gallery-note { margin: 10px 0 0; color: #64748b; font-size: .72rem; }
+
+/* Contact prompt. */
+cr-public-shell cr-home .closing-cta { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 22px; margin-block: 54px 70px; padding: clamp(25px, 4vw, 40px); overflow: hidden; border-radius: 23px; color: #fff; background: radial-gradient(circle at 88% 20%, rgb(255 202 5 / 23%), transparent 34%), linear-gradient(112deg, #031b50, #0754c5); box-shadow: 0 17px 38px rgb(3 36 101 / 17%); }
+cr-public-shell cr-home .closing-cta::after { position: absolute; right: -64px; bottom: -112px; width: 275px; height: 205px; border: 18px solid rgb(255 202 5 / 92%); border-radius: 50%; content: ""; }
+cr-public-shell cr-home .closing-cta > * { position: relative; z-index: 1; }
+cr-public-shell cr-home .closing-cta .eyebrow { color: var(--crac-yellow); }
+cr-public-shell cr-home .closing-cta h2 { max-width: 650px; margin: 0; color: #fff; font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 900; letter-spacing: -.04em; }
+cr-public-shell cr-home .cta-address { margin: 11px 0 0; color: rgb(255 255 255 / 82%); font-size: .82rem; }
+cr-public-shell cr-home .button-light { flex: 0 0 auto; color: var(--crac-ink); background: var(--crac-yellow); white-space: nowrap; }
+
+@keyframes home-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 980px) {
+  cr-public-shell cr-home .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(290px, .85fr); gap: 18px; }
+  cr-public-shell cr-home .hero-copy h1 { font-size: clamp(3rem, 6vw, 4.4rem); }
+  cr-public-shell cr-home .hero-photo-frame { height: 300px; }
+  cr-public-shell cr-home .visual-orbit { width: 350px; height: 350px; }
+  cr-public-shell cr-home .intro-section { gap: 27px; }
+  cr-public-shell cr-home .about-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  cr-public-shell cr-home .benefit-card { min-height: 151px; }
+  cr-public-shell cr-home .value-strip { gap: 10px; padding-inline: 16px; }
+  cr-public-shell cr-home .value-item { gap: 8px; }
+  cr-public-shell cr-home .value-icon { width: 39px; height: 39px; flex-basis: 39px; }
+}
+@media (max-width: 720px) {
+  cr-public-shell cr-home .page-width { width: min(100% - 32px, 580px); }
+  cr-public-shell cr-home .section { padding-block: 56px; }
+  cr-public-shell cr-home .crac-home-hero { padding: 42px 0 62px; }
+  cr-public-shell cr-home .hero-grid { grid-template-columns: 1fr; gap: 21px; }
+  cr-public-shell cr-home .hero-copy h1 { font-size: clamp(3.2rem, 12vw, 4.6rem); }
+  cr-public-shell cr-home .hero-description { font-size: 1rem; }
+  cr-public-shell cr-home .hero-highlights { gap: 8px 13px; }
+  cr-public-shell cr-home .hero-highlights li { font-size: .72rem; }
+  cr-public-shell cr-home .hero-visual { min-height: 270px; }
+  cr-public-shell cr-home .hero-photo-frame { width: min(100%, 470px); height: 260px; }
+  cr-public-shell cr-home .visual-orbit { width: 310px; height: 310px; }
+  cr-public-shell cr-home .future-bubble { top: 0; right: 0; padding: 12px 15px; }
+  cr-public-shell cr-home .future-bubble span { font-size: .78rem; }cr-public-shell cr-home .future-bubble strong { font-size: .94rem; }
+  cr-public-shell cr-home .visual-caption { right: 0; bottom: -3px; font-size: .7rem; }
+  cr-public-shell cr-home .value-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 15px 9px; width: calc(100% - 32px); margin-top: -20px; padding: 16px; border-radius: 18px; }
+  cr-public-shell cr-home .value-item { gap: 8px; }cr-public-shell cr-home .value-item strong { font-size: .74rem; }cr-public-shell cr-home .value-item small { font-size: .64rem; }
+  cr-public-shell cr-home .value-icon { width: 36px; height: 36px; flex-basis: 36px; font-size: 1rem; }cr-public-shell cr-home .value-separator { display: none; }
+  cr-public-shell cr-home .intro-section { grid-template-columns: 1fr; gap: 24px; padding-top: 60px; }
+  cr-public-shell cr-home .intro-copy h2, cr-public-shell cr-home .section-heading h2, cr-public-shell cr-home .why-copy h2, cr-public-shell cr-home .internship-copy h2 { font-size: 2.1rem; }
+  cr-public-shell cr-home .upgrade-banner { align-items: flex-start; flex-direction: column; padding: 23px 20px; }cr-public-shell cr-home .upgrade-button { min-height: 43px; }
+  cr-public-shell cr-home .section-heading { align-items: flex-start; flex-direction: column; gap: 11px; }
+  cr-public-shell cr-home .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  cr-public-shell cr-home .why-layout, cr-public-shell cr-home .internship-section { grid-template-columns: 1fr; gap: 23px; }
+  cr-public-shell cr-home .internship-section { padding-top: 0; }cr-public-shell cr-home .internship-photo { min-height: 245px; }
+  cr-public-shell cr-home .gallery-grid { grid-template-columns: 1fr 1fr; }cr-public-shell cr-home .gallery-grid img { height: 165px; }
+  cr-public-shell cr-home .gallery-grid img:first-child { grid-column: 1 / -1; height: 205px; }
+  cr-public-shell cr-home .closing-cta { align-items: flex-start; flex-direction: column; margin-block: 38px 50px; padding: 27px 22px; }
+}
+@media (max-width: 480px) {
+  cr-public-shell cr-home .page-width { width: calc(100% - 28px); }
+  cr-public-shell cr-home .hero-copy h1 { font-size: clamp(2.8rem, 13vw, 3.65rem); }
+  cr-public-shell cr-home .hero-eyebrow { font-size: .64rem; letter-spacing: .08em; }
+  cr-public-shell cr-home .hero-actions { align-items: stretch; flex-direction: column; }cr-public-shell cr-home .hero-actions .button, cr-public-shell cr-home .hero-secondary { width: 100%; }
+  cr-public-shell cr-home .hero-visual { min-height: 230px; }cr-public-shell cr-home .hero-photo-frame { height: 220px; border-left-width: 8px; border-radius: 43% 18px 18px 43%; }
+  cr-public-shell cr-home .visual-orbit { width: 260px; height: 260px; }cr-public-shell cr-home .visual-caption { bottom: -7px; }
+  cr-public-shell cr-home .value-strip { width: calc(100% - 28px); gap: 13px 6px; padding: 13px 10px; }
+  cr-public-shell cr-home .value-item { gap: 6px; }cr-public-shell cr-home .value-item strong { font-size: .66rem; }cr-public-shell cr-home .value-item small { font-size: .56rem; }
+  cr-public-shell cr-home .value-icon { width: 31px; height: 31px; flex-basis: 31px; font-size: .85rem; }
+  cr-public-shell cr-home .about-benefits { gap: 8px; }cr-public-shell cr-home .benefit-card { min-height: 145px; padding: 14px 8px; }
+  cr-public-shell cr-home .benefit-icon { width: 45px; height: 45px; }cr-public-shell cr-home .benefit-card h3 { font-size: .78rem; }cr-public-shell cr-home .benefit-card p { font-size: .67rem; }
+  cr-public-shell cr-home .course-grid { grid-template-columns: 1fr; }cr-public-shell cr-home .course-card { min-height: 220px; }
+  cr-public-shell cr-home .why-list article { padding: 14px 12px; }cr-public-shell cr-home .internship-photo { min-height: 210px; }
+  cr-public-shell cr-home .gallery-grid { gap: 8px; }cr-public-shell cr-home .gallery-grid img { height: 120px; border-width: 3px; border-radius: 12px; }
+  cr-public-shell cr-home .gallery-grid img:first-child { height: 155px; }cr-public-shell cr-home .closing-cta .button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  cr-public-shell cr-home *, cr-public-shell cr-home *::before, cr-public-shell cr-home *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+}

@@ -1,0 +1,25 @@
+
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "crac-computer-api",
+  "main": "app/cloudflare/worker.py",
+  "compatibility_date": "2025-09-29",
+  "compatibility_flags": [
+    "python_workers",
+    "python_workers_20250116"
+  ],
+  "d1_databases": [
+     {
+      "binding": "crac_computer_db",
+      "database_name": "crac-computer-db",
+      "database_id": "66b78f53-6432-46d7-9fe2-11dd88798709",
+      "migrations_dir": "migrations/versions/d1"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "FILES",
+      "bucket_name": "crac-computer-files"
+    }
+  ]
+}

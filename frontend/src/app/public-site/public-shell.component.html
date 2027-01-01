@@ -1,0 +1,81 @@
+<div class="public-site-root">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" routerLink="/" (click)="closeMenu()" aria-label="CRAC COMPUTER home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="28" height="28" fill="none">
+            <path d="M6 17L24 9L42 17L24 25L6 17Z" fill="#ffd21f"/>
+            <path d="M14 21.5V29C14 32 18.5 34.5 24 34.5C29.5 34.5 34 32 34 29V21.5L24 26L14 21.5Z" fill="#1e6bff"/>
+            <path d="M9 36C14 32.5 19.5 32.5 24 35.5C28.5 32.5 34 32.5 39 36V40C34 36.5 28.5 36.5 24 39.5C19.5 36.5 14 36.5 9 40V36Z" fill="#ffffff"/>
+          </svg>
+        </span>
+        <span class="brand-name">CRAC COMPUTER<small>Learn &bull; Practice &bull; Grow</small></span>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        [attr.aria-expanded]="menuOpen"
+        aria-controls="primary-navigation"
+        (click)="menuOpen = !menuOpen"
+      >
+        <span class="visually-hidden">{{ menuOpen ? 'Close' : 'Open' }} navigation menu</span>
+        <span aria-hidden="true">{{ menuOpen ? '×' : '☰' }}</span>
+      </button>
+      <nav
+        id="primary-navigation"
+        class="primary-navigation"
+        [class.open]="menuOpen"
+        aria-label="Main navigation"
+      >
+        <a
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="closeMenu()"
+        >Home</a>
+        <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About Us</a>
+        <a routerLink="/courses" routerLinkActive="active" (click)="closeMenu()">Courses</a>
+        <a routerLink="/internships" routerLinkActive="active" (click)="closeMenu()">Internship</a>
+        <a routerLink="/admissions" routerLinkActive="active" (click)="closeMenu()">Admission</a>
+        <a routerLink="/" fragment="gallery" (click)="closeMenu()">Gallery</a>
+        <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a>
+        <a class="nav-login" routerLink="/login" (click)="closeMenu()">Student login</a>
+        <a class="button button-small nav-staff" routerLink="/login" (click)="closeMenu()">Staff login</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="main-content" class="main-content" tabindex="-1">
+    <router-outlet />
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <a class="footer-brand" routerLink="/">CRAC COMPUTER</a>
+        @if (institute; as details) {
+          <p>{{ details.address }}</p>
+          @if (details.phone) {
+            <p>
+              <a [href]="'tel:' + details.phone">{{ details.phone }}</a>
+            </p>
+          }
+          @if (details.email) {
+            <p>
+              <a [href]="'mailto:' + details.email">{{ details.email }}</a>
+            </p>
+          }
+        } @else if (instituteUnavailable) {
+          <p>Institute contact information is temporarily unavailable.</p>
+        }
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a routerLink="/privacy">Privacy</a>
+        <a routerLink="/terms">Terms</a>
+        <a routerLink="/verify-certificate">Certificate verification</a>
+      </nav>
+      <p class="copyright">© {{ currentYear }} CRAC COMPUTER</p>
+    </div>
+  </footer>
+</div>

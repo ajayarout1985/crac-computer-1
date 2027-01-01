@@ -1,0 +1,14 @@
+[project]
+name = "crac-computer-worker"
+version = "0.1.0"
+description = "CRAC COMPUTER FastAPI Worker with Cloudflare D1"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "fastapi>=0.100,<0.142",
+]
+
+[dependency-groups]
+dev = [
+    "workers-py",
+    "workers-runtime-sdk",
+]

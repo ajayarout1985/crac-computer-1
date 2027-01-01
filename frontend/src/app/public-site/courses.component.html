@@ -1,0 +1,56 @@
+<section class="content-hero">
+  <div class="page-width">
+    <p class="eyebrow">COURSE CATALOGUE</p>
+    <h1>Explore learning options</h1>
+    <p>
+      Course information on this page is managed by the institute. Contact CRAC COMPUTER if you need
+      help choosing a course.
+    </p>
+  </div>
+</section>
+<section class="content-section page-width">
+  @if (loading) {
+    <p class="state-message" role="status">Loading published courses…</p>
+  } @else if (unavailable) {
+    <div class="form-feedback error" role="alert">
+      The course catalogue is temporarily unavailable. Please try again later.
+    </div>
+  } @else if (courses.length === 0) {
+    <div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">⌁</span>
+      <h2>No courses have been published yet</h2>
+      <p>
+        Course details will appear here when they are available. You can still send a general
+        enquiry.
+      </p>
+      <a class="button" routerLink="/admissions">Ask about admissions</a>
+    </div>
+  } @else {
+    <div class="course-grid">
+      @for (course of courses; track course.id) {
+        <article class="course-card">
+          <p class="course-category">{{ course.category }}</p>
+          <h2>{{ course.title }}</h2>
+          <p>{{ course.short_description }}</p>
+          <dl class="definition-list">
+            <dt>Duration</dt>
+            <dd>{{ course.duration }}</dd>
+            <dt>Mode</dt>
+            <dd>{{ course.mode | titlecase }}</dd>
+            <dt>Fee</dt>
+            <dd>
+              {{
+                course.fee_amount === null
+                  ? 'Contact institute'
+                  : course.currency + ' ' + course.fee_amount
+              }}
+            </dd>
+          </dl>
+          <a class="card-arrow" [routerLink]="['/courses', course.slug]"
+            >View course details <span aria-hidden="true">→</span></a
+          >
+        </article>
+      }
+    </div>
+  }
+</section>

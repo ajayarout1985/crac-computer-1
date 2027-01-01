@@ -1,0 +1,54 @@
+<section class="content-hero">
+  <div class="page-width">
+    <p class="eyebrow">ABOUT CRAC COMPUTER</p>
+    <h1>Learning starts with a good question.</h1>
+    <p>
+      We are a computer institute based in Agarapada, Bhadrak. Explore published course information
+      or contact us to ask about learning options.
+    </p>
+  </div>
+</section>
+<section class="content-section page-width">
+  <div class="detail-grid">
+    <div>
+      <h2>A local place to explore digital learning</h2>
+      <p>
+        CRAC COMPUTER shares course information and responds to enquiries through this website.
+        Course availability, duration, eligibility and fees are shown only when published by the
+        institute.
+      </p>
+      <p>
+        For current information, review the course catalogue or send an enquiry. No affiliation,
+        accreditation or employment outcome is implied on this page.
+      </p>
+      <a class="button" routerLink="/courses">Explore courses</a>
+    </div>
+    <aside class="detail-panel" aria-labelledby="institute-details-title">
+      <h2 id="institute-details-title">Institute details</h2>
+      @if (institute; as details) {
+        <dl class="definition-list">
+          <dt>Name</dt>
+          <dd>{{ details.name }}</dd>
+          <dt>Address</dt>
+          <dd>{{ details.address }}</dd>
+          @if (details.phone) {
+            <dt>Phone</dt>
+            <dd>
+              <a [href]="'tel:' + details.phone">{{ details.phone }}</a>
+            </dd>
+          }
+          @if (details.email) {
+            <dt>Email</dt>
+            <dd>
+              <a [href]="'mailto:' + details.email">{{ details.email }}</a>
+            </dd>
+          }
+        </dl>
+      } @else if (unavailable) {
+        <p role="alert">Institute details are temporarily unavailable.</p>
+      } @else {
+        <p role="status">Loading institute details…</p>
+      }
+    </aside>
+  </div>
+</section>

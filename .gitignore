@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv-workers/
+venv/
+python_modules/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+coverage/
+
+# Secrets and local data
+.env
+.env.*
+!.env.example
+*.sqlite3
+*.db
+uploads/
+static/certificates/*
+!static/certificates/.gitkeep
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,247 @@
+<section class="hero crac-home-hero">
+  <div class="hero-pattern" aria-hidden="true"></div>
+  <div class="page-width hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow hero-eyebrow"><span class="eyebrow-dot"></span> LEARN TODAY... LEAD TOMORROW...</p>
+      <h1>CRAC <span>COMPUTER</span></h1>
+      <p class="hero-description">
+        Your Destination for Quality Computer Education &amp; Skills Development
+      </p>
+      <ul class="hero-highlights" aria-label="Learning highlights">
+        <li><span aria-hidden="true">✓</span> Professional courses</li>
+        <li><span aria-hidden="true">✓</span> Expert faculty</li>
+        <li><span aria-hidden="true">✓</span> Practical learning</li>
+        <li><span aria-hidden="true">✓</span> Internship information</li>
+      </ul>
+      <div class="hero-actions">
+        <a class="button hero-primary" routerLink="/courses">
+          <span aria-hidden="true">▰</span> Explore courses <span aria-hidden="true">→</span>
+        </a>
+        <a class="hero-secondary" routerLink="/about">
+          <span class="play-icon" aria-hidden="true">▶</span> Discover the institute
+        </a>
+      </div>
+      <p class="location-note">
+        <span class="location-pin" aria-hidden="true">●</span>
+        @if (institute; as details) {
+          {{ details.address }}
+        } @else {
+          Agarapada, Bhadrak – 756115, Odisha, India
+        }
+      </p>
+    </div>
+
+    <div class="hero-visual">
+      <div class="visual-orbit visual-orbit-one" aria-hidden="true"></div>
+      <div class="hero-photo-frame">
+        <img
+          class="hero-photo"
+          src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+          alt="Learners collaborating during a computer skills session"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="future-bubble" aria-label="Build your bright future">
+        <span>Build Your</span><strong>Bright Future</strong><i aria-hidden="true"></i>
+      </div>
+      <div class="visual-caption"><span class="caption-dot"></span> Learn · Practice · Grow</div>
+    </div>
+  </div>
+  <div class="hero-wave" aria-hidden="true"></div>
+</section>
+
+<section class="value-strip page-width" aria-label="Explore learning at CRAC COMPUTER">
+  <a class="value-item" routerLink="/courses">
+    <span class="value-icon courses-icon" aria-hidden="true">▤</span>
+    <span><strong>Course catalogue</strong><small>Explore published options</small></span>
+  </a>
+  <span class="value-separator" aria-hidden="true"></span>
+  <div class="value-item">
+    <span class="value-icon practice-icon" aria-hidden="true">⌘</span>
+    <span><strong>Practical learning</strong><small>Build digital skills</small></span>
+  </div>
+  <span class="value-separator" aria-hidden="true"></span>
+  <a class="value-item" routerLink="/internships">
+    <span class="value-icon internship-icon" aria-hidden="true">▣</span>
+    <span><strong>Internship information</strong><small>Ask about opportunities</small></span>
+  </a>
+  <span class="value-separator" aria-hidden="true"></span>
+  <div class="value-item">
+    <span class="value-icon location-icon" aria-hidden="true">⌖</span>
+    <span><strong>Local institute</strong><small>Agarapada, Bhadrak</small></span>
+  </div>
+</section>
+
+<section class="intro-section section page-width" id="about">
+  <div class="intro-copy">
+    <p class="eyebrow section-eyebrow">ABOUT CRAC COMPUTER</p>
+    <h2>Learn, Practice and Grow <span>with CRAC COMPUTER</span></h2>
+    <p>
+      Explore computer education and skills development at our institute in Agarapada, Bhadrak.
+      Course information is published here when it is available from the institute.
+    </p>
+    <a class="button intro-button" routerLink="/about">Know more about us <span aria-hidden="true">→</span></a>
+  </div>
+
+  <div class="about-benefits">
+    <article class="benefit-card">
+      <span class="benefit-icon blue-icon" aria-hidden="true">▣</span>
+      <h3>Expert faculty</h3>
+      <p>Guidance as you develop your computer skills.</p>
+    </article>
+    <article class="benefit-card">
+      <span class="benefit-icon gold-icon" aria-hidden="true">⚙</span>
+      <h3>Hands-on learning</h3>
+      <p>Build familiarity through practical learning.</p>
+    </article>
+    <article class="benefit-card">
+      <span class="benefit-icon green-icon" aria-hidden="true">▰</span>
+      <h3>Internship information</h3>
+      <p>Ask us about current internship opportunities.</p>
+    </article>
+    <article class="benefit-card">
+      <span class="benefit-icon violet-icon" aria-hidden="true">✓</span>
+      <h3>Certificate verification</h3>
+      <p>Use the site to verify an issued certificate.</p>
+    </article>
+  </div>
+</section>
+
+<section class="upgrade-banner page-width">
+  <div>
+    <p class="eyebrow">YOUR NEXT STEP</p>
+    <h2>Ready to explore your learning options?</h2>
+    <p>Browse the current course catalogue or ask the institute a question.</p>
+  </div>
+  <a class="button upgrade-button" routerLink="/admissions">Enquire now <span aria-hidden="true">→</span></a>
+</section>
+
+<section class="section courses-section" id="courses">
+  <div class="page-width">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow section-eyebrow">OUR COURSES</p>
+        <h2>Explore published courses</h2>
+      </div>
+      <a class="text-link" routerLink="/courses">View all courses <span aria-hidden="true">→</span></a>
+    </div>
+    @if (coursesLoading) {
+      <p class="state-message" role="status">Loading published courses…</p>
+    } @else if (coursesUnavailable) {
+      <p class="state-message state-error" role="alert">
+        Courses are temporarily unavailable. Please try again later.
+      </p>
+    } @else if (courses.length === 0) {
+      <div class="empty-state">
+        <span class="empty-icon" aria-hidden="true">⌁</span>
+        <h3>Course information is being prepared</h3>
+        <p>
+          There are no published courses to display yet. Please check back later or send an enquiry.
+        </p>
+        <a class="button button-outline" routerLink="/admissions">Make an enquiry</a>
+      </div>
+    } @else {
+      <div class="course-grid">
+        @for (course of courses; track course.id) {
+          <article class="course-card">
+            <div class="course-card-top">
+              <span class="course-mark" aria-hidden="true">⌘</span>
+              <p class="course-category">{{ course.category }}</p>
+            </div>
+            <h3>{{ course.title }}</h3>
+            <p>{{ course.short_description }}</p>
+            <div class="course-meta">
+              <span>{{ course.duration }}</span>
+              <span>{{ course.mode | titlecase }}</span>
+            </div>
+            <a [routerLink]="['/courses', course.slug]" class="card-arrow">
+              View details <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<section class="section why-section">
+  <div class="page-width why-layout">
+    <div class="why-copy">
+      <p class="eyebrow section-eyebrow">WHY CRAC COMPUTER</p>
+      <h2>A welcoming place to take your next digital step.</h2>
+      <p>
+        Find current course details, learn about practical training, and contact the institute
+        directly when you are ready to know more.
+      </p>
+      <a class="text-link" routerLink="/contact">Get in touch <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="why-list">
+      <article><span aria-hidden="true">01</span><div><h3>Learn with a clear starting point</h3><p>Review published course details before you enquire.</p></div></article>
+      <article><span aria-hidden="true">02</span><div><h3>Ask about practical learning</h3><p>Contact the institute for current training information.</p></div></article>
+      <article><span aria-hidden="true">03</span><div><h3>Find us in Agarapada</h3><p>Local computer education in Bhadrak, Odisha.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="internship-section page-width" id="internship">
+  <div class="internship-photo">
+    <img
+      src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
+      alt="A team working together on a project"
+      loading="lazy"
+    />
+    <span class="photo-label">PRACTICAL LEARNING</span>
+  </div>
+  <div class="internship-copy">
+    <p class="eyebrow section-eyebrow">INTERNSHIP &amp; PRACTICAL TRAINING</p>
+    <h2>Take your curiosity into a project.</h2>
+    <p>
+      Interested in practical training or an internship? Visit the internship page or send an
+      enquiry to ask about options currently offered by the institute.
+    </p>
+    <a class="button intro-button" routerLink="/internships">Explore internship information <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section class="section gallery-section" id="gallery">
+  <div class="page-width">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow section-eyebrow">LEARNING &amp; TECHNOLOGY</p>
+        <h2>Imagine what you can create.</h2>
+      </div>
+      <a class="text-link" routerLink="/about">Discover CRAC COMPUTER <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="gallery-grid">
+      <img
+        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+        alt="A learner working at a laptop"
+        loading="lazy"
+      />
+      <img
+        src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+        alt="A team collaborating around computers"
+        loading="lazy"
+      />
+      <img
+        src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+        alt="A computer workspace ready for a project"
+        loading="lazy"
+      />
+    </div>
+    <p class="gallery-note">Illustrative educational photography.</p>
+  </div>
+</section>
+
+<section class="closing-cta page-width">
+  <div>
+    <p class="eyebrow">START A CONVERSATION</p>
+    <h2>Let’s talk about what you want to learn.</h2>
+    @if (institute; as details) {
+      <p class="cta-address">{{ details.address }}</p>
+    } @else {
+      <p class="cta-address">Agarapada, Bhadrak – 756115, Odisha, India</p>
+    }
+  </div>
+  <a class="button button-light" routerLink="/admissions">Send an enquiry <span aria-hidden="true">→</span></a>
+</section>

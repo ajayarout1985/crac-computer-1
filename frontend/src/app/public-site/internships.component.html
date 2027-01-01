@@ -1,0 +1,45 @@
+<section class="content-hero">
+  <div class="page-width">
+    <p class="eyebrow">PRACTICAL LEARNING</p>
+    <h1>Internship and practical training</h1>
+    <p>
+      Details are shown only when published for a course by the institute. Contact CRAC COMPUTER for
+      current availability.
+    </p>
+  </div>
+</section>
+<section class="content-section page-width">
+  @if (loading) {
+    <p role="status">Loading published practical training information…</p>
+  } @else if (unavailable) {
+    <div class="form-feedback error" role="alert">
+      Practical training information is temporarily unavailable.
+    </div>
+  } @else if (!courses.length) {
+    <div class="empty-state">
+      <h2>No internship details have been published</h2>
+      <p>
+        There are no courses with published internship information at this time. Check the course
+        catalogue or ask the institute.
+      </p>
+      <a class="button button-outline" routerLink="/courses">Browse courses</a>
+    </div>
+  } @else {
+    <div class="course-grid">
+      @for (course of courses; track course.id) {
+        <article class="course-card">
+          <p class="course-category">{{ course.category }}</p>
+          <h2>{{ course.title }}</h2>
+          <p>{{ course.short_description }}</p>
+          <p>
+            Practical training is listed for this course. Contact the institute for specific program
+            details.
+          </p>
+          <a class="card-arrow" [routerLink]="['/courses', course.slug]"
+            >View course <span aria-hidden="true">→</span></a
+          >
+        </article>
+      }
+    </div>
+  }
+</section>

@@ -1,0 +1,117 @@
+<section class="content-hero">
+  <div class="page-width">
+    <p class="eyebrow">ADMISSIONS / ENQUIRY</p>
+    <h1>Tell us what you would like to learn.</h1>
+    <p>
+      Share your contact details and question. We will use the information to respond to this
+      enquiry.
+    </p>
+  </div>
+</section>
+<section class="content-section page-width">
+  <div class="form-layout">
+    <form class="form-panel form-grid" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="form-field">
+        <label for="full-name">Your name</label>
+        <input id="full-name" formControlName="full_name" autocomplete="name" required />
+        @if (form.controls.full_name.touched && form.controls.full_name.invalid) {
+          <p class="field-error" role="alert">Enter a name between 2 and 120 characters.</p>
+        }
+      </div>
+      <div class="form-field">
+        <label for="phone">Phone number</label>
+        <input
+          id="phone"
+          formControlName="phone"
+          type="tel"
+          autocomplete="tel"
+          inputmode="tel"
+          required
+        />
+        @if (form.controls.phone.touched && form.controls.phone.invalid) {
+          <p class="field-error" role="alert">
+            Enter a valid phone number containing 7 to 15 digits.
+          </p>
+        }
+      </div>
+      <div class="form-field">
+        <label for="email">Email <span>(optional)</span></label>
+        <input id="email" formControlName="email" type="email" autocomplete="email" />
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <p class="field-error" role="alert">Enter a valid email address.</p>
+        }
+      </div>
+      <div class="form-field">
+        <label for="course">Interested course <span>(optional)</span></label>
+        <select id="course" formControlName="interested_course_id">
+          <option value="">General enquiry</option>
+          @for (course of courses; track course.id) {
+            <option [value]="course.id">{{ course.title }}</option>
+          }
+        </select>
+        @if (coursesUnavailable) {
+          <p class="form-help">
+            Course options could not be loaded. You can still send a general enquiry.
+          </p>
+        }
+      </div>
+      <div class="form-field full-width">
+        <label for="contact-time">Preferred contact time <span>(optional)</span></label>
+        <input
+          id="contact-time"
+          formControlName="preferred_contact_time"
+          placeholder="For example, morning or afternoon"
+        />
+      </div>
+      <div class="form-field full-width">
+        <label for="message">How can we help?</label>
+        <textarea id="message" formControlName="message" required></textarea>
+        @if (form.controls.message.touched && form.controls.message.invalid) {
+          <p class="field-error" role="alert">Enter a message between 10 and 2,000 characters.</p>
+        }
+      </div>
+      <div class="consent-field">
+        <input id="privacy-consent" formControlName="privacy_consent" type="checkbox" required />
+        <label for="privacy-consent">
+          I consent to CRAC COMPUTER using the information I submit to respond to my enquiry. I have
+          read the
+          <a routerLink="/privacy">Privacy Policy</a>.
+        </label>
+      </div>
+      @if (form.controls.privacy_consent.touched && form.controls.privacy_consent.invalid) {
+        <p class="field-error" role="alert">Consent is required to send this enquiry.</p>
+      }
+      <div class="form-actions">
+        <button class="button" type="submit" [disabled]="submitting">
+          {{ submitting ? 'Sending…' : 'Send enquiry' }}
+        </button>
+        <span class="form-help">Fields marked optional may be left blank.</span>
+      </div>
+      @if (referenceId) {
+        <div class="form-feedback success" role="status">
+          Your enquiry was received. Reference: <strong>{{ referenceId }}</strong>
+        </div>
+      }
+      @if (errorMessage) {
+        <div class="form-feedback error" role="alert">{{ errorMessage }}</div>
+      }
+    </form>
+
+    <aside class="info-list" aria-label="Enquiry information">
+      <div class="info-card">
+        <h2>What happens next?</h2>
+        <p>The institute can use the contact details you provide to respond to your enquiry.</p>
+      </div>
+      <div class="info-card">
+        <h2>Your information</h2>
+        <p>
+          Do not include passwords, payment details or other sensitive information in this form.
+        </p>
+      </div>
+      <div class="info-card">
+        <h2>Already a student?</h2>
+        <p><a routerLink="/login">Sign in to the student portal</a> to access your account.</p>
+      </div>
+    </aside>
+  </div>
+</section>

@@ -1,0 +1,39 @@
+# CRAC COMPUTER — Docker Compose for local development
+# Services: PostgreSQL (required), optional Redis, pgAdmin
+
+version: "3.8"
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: crac_computer_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: crac_computer
+      POSTGRES_USER: crac_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-crac_pass}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crac_user -d crac_computer"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  pgadmin:
+    dpage/pgadmin4: latest
+    container_name: crac_computer_pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@craccomputer.local
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-adminpass}
+    ports:
+      - "8080:80"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pg_data:
